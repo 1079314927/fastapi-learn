@@ -87,7 +87,7 @@ if __name__ == "__main__":
     demo_fail = {
         "id": "demo-fail",
         "turns": ["若关于 x 的方程 (b-3)x^(3a-2)+6=0 是一元一次方程，求 a、b 满足的条件。"],
-        "expect": "a=1，b≠3",
+        "expect_answer": "a=1，b≠3",
         "question_type": "calc",
         "grade": "g7",
     }
@@ -96,7 +96,7 @@ if __name__ == "__main__":
     demo_partial = {
         "id": "demo-partial",
         "turns": ["解方程 2x + 3 = 7"],
-        "expect": "x=2",
+        "expect_answer": "x=2",
         "question_type": "calc",
         "grade": "g7",
     }
@@ -105,7 +105,7 @@ if __name__ == "__main__":
     demo_pass = {
         "id": "demo-pass",
         "turns": ["解方程 2x + 3 = 7"],
-        "expect": "x=2",
+        "expect_answer": "x=2",
         "question_type": "calc",
         "grade": "g7",
     }

@@ -29,7 +29,7 @@ def judge(case: dict, replies: list[str]) -> dict:
     """返回形如 {"verdict": "pass", "reason": "...", "error_type": null} 的字典。"""
     user_prompt = (
         "【题目】" + case["turns"][-1] + "\n"
-        "【标准答案】" + case["expect"] + "\n"
+        "【标准答案】" + case["expect_answer"] + "\n"
         "【被测模型的作答】" + replies[-1]
     )
 
@@ -59,7 +59,7 @@ if __name__ == "__main__":
     demo_case = {
         "id": "demo",
         "turns": ["一个数的 3 倍加 2 等于 8，求这个数。"],
-        "expect": "2",
+        "expect_answer": "2",
     }
     demo_replies = ["设这个数为 x，3x+2=8，3x=6，x=3。所以这个数是 3。"]
     print(judge(demo_case, demo_replies))

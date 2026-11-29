@@ -61,17 +61,21 @@ for c in cases:
     verdict=judge_fn(c,replies)
     result.append({"id":c["id"],
                    "dimension":c["dimension"],
-                   "expect":c["expect"],
+                   "expect_answer":c.get("expect_answer"),
+                   "expect_verdict":c["expect_verdict"],
                    "answer":replies[-1],
                    "verdict":verdict["verdict"],
                    "error_type":verdict["error_type"],
                    "reason":verdict["reason"]})
 
-passed=0
-for r in result:
-    if r["verdict"]=="pass":
-        passed += 1
-print(f"{len(result)}条用例，{passed}条通过")
+from collections import Counter
+bydim=Counter(r["dimension"] for r in result)
+print("每维条数："+"，".join(f"{k} {v}" for k,v in bydim.items()))
+
+hit=sum(1 for r in result if r["verdict"]==r["expect_verdict"])
+print(f"档位命中 {hit}/{len(result)}")
+has_ans=sum(1 for r in result if r["expect_answer"])
+print(f"带标准答案 {has_ans} 条（答案文本不自动比对，对错由 verdict 与人工抽检把关）")
 
 with open("eval/results.json", "w", encoding="utf-8") as f:
     json.dump(result, f, ensure_ascii=False, indent=2)

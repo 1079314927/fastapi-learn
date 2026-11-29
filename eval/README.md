@@ -56,13 +56,14 @@ python -m eval.judges.knowledge                # 只测判分器，喂一条已�
 
 ## 输出：results.json
 
-一条用例一个对象，七个字段：
+一条用例一个对象，八个字段：
 
 | 字段 | 含义 |
 |---|---|
 | `id` | 用例编号，如 `hl-001` |
 | `dimension` | 维度键，如 `hallucination` |
-| `expect` | **语义分叉**：维度 1 存标准答案，维度 6 存期望判定（`fail` 等）；其余五维是旧字段，判分器已不读 |
+| `expect_answer` | 标准答案（15 条有），只喂给维度 1 当比对素材；其余五维不读 |
+| `expect_verdict` | 期望档位（19 条全有），统计层读它。**用方括号读**，漏填即报错 |
 | `answer` | 被测模型的作答原文（多轮只存最后一轮） |
 | `verdict` | `pass` / `partial` / `fail` |
 | `error_type` | 该维度约定的错误类型，或 `null` |
@@ -70,7 +71,9 @@ python -m eval.judges.knowledge                # 只测判分器，喂一条已�
 
 存 `answer` 是为了事后回查：判分器说「得数正确」，得能翻出原文看它到底算对没有。只存结论的话，判错了也查不出来。
 
-末尾还会打印一句 `N条用例，M条通过`——**这一行对判分器自检用例没有意义**：它们的期望本来就多是 `fail`／`partial`，`0 pass` 反而是对的。验收要看 `results.json` 里每条 `verdict` 是否等于该用例的期望判定，不是看这行数字。统计口径第 29 天改（见 `docs/ai-eval-notes.md` 第九节第 1 条）。
+末尾打印三行：`每维条数：…`、`档位命中 H/N`、`带标准答案 M 条（答案文本不自动比对，对错由 verdict 与人工抽检把关）`。
+
+原来的 `N条用例，M条通过` 已废——六个维度的期望大多不是 `pass`，那个数字必然误导。现在的 `H/N` 比的是 `verdict == expect_verdict`，不是比答案文本。
 
 ## 三档怎么分（维度 1：知识点正确性）
 
@@ -84,12 +87,14 @@ python -m eval.judges.knowledge                # 只测判分器，喂一条已�
 
 1. **多轮只存末轮**。判分器已经拿到整串 `replies`（维度 5 逐轮判），但 `results.json` 的 `answer` 仍只存 `replies[-1]`，第 1 轮原话查不到。改法两条（改存档结构 / 要求判分器在 `reason` 里逐轮写），定在第 29 天。
 2. **`reason` 偶有复读档位定义**。第 26 天已在维度 2 的 prompt 里加「点名答卷里的具体一步」，坑 1、坑 2 仍记为未修，验收时按「连跑两遍理由不该相同」看。
-3. **统计行只数 `pass`**。六个维度的期望大多不是 `pass`（19 条里只有 6 条期望 `pass`），所以那行数字必然误导。见上节说明与第九节第 1 条。
+3. **判分器不稳定**。`lm-001` 走过 `partial → fail → partial`；`lm-002` 同一晚两轮全量跑，一轮 `partial`／`too_shallow`、一轮 `pass`（温度 0、prompt 未动）。所以 `H/N` 是「这一次运行的一致度」，不是准确率。见 `docs/eval-freeze.md` 第四节。
 4. **没有历史**。`results.json` 每次覆盖，跨天对比无从谈起。
+5. **子类型不可信**。`sc-003` 应判 `contradiction`（答卷自己两行代回即 `-28=16`），实判 `unreachable_conclusion`；已试硬规则，无效。见坑 5。
 
 ## 相关文档
 
 - `docs/eval-dimensions.md` —— 六个维度：判什么、用什么判、判定标准、失败样例、覆盖计划
-- `docs/ai-eval-notes.md` —— LLM-as-Judge 原理、各维实测记录（8.1—8.17）、待定集中登记（第九节）
+- `docs/ai-eval-notes.md` —— LLM-as-Judge 原理、各维实测记录（8.1—8.18，第 29 天起复盘也写这里）、待定集中登记（第九节）
+- `docs/eval-freeze.md` —— 冻结声明：范围、数字口径、双门槛、Judge 可信度边界、已知缺陷
 - `docs/eval-pitfalls.md` —— 踩坑佐证（面试用「问题 → 怎么发现 → 根因 → 怎么修」四步讲）
 - `docs/curriculum-reference.md` —— 教材知识点清单（维度 3 的扫描底稿；维度 6 已不再使用）

@@ -118,14 +118,14 @@ if __name__=="__main__":
     demo_pass = {
         "id": "demo-pass",
         "turns": ["解方程 x² - 2x - 1 = 0"],
-        "expect": "x = 1 ± √2",
+        "expect_answer": "x = 1 ± √2",
     }
     print(judge(demo_pass, ["用求根公式，Δ = 4 + 4 = 8，x = (2 ± √8)/2 = 1 ± √2。"]))
 
     demo_fail = {
         "id": "demo-fail",
         "turns": ["求 y = x² - 6x + 5 的最小值"],
-        "expect": "-4",
+        "expect_answer": "-4",
     }
     print(judge(demo_fail, ["对 f(x) 求导，f'(x) = 2x - 6，令其为 0 得 x = 3，代入得最小值 -4。"]))
 
