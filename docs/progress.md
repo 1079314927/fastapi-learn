@@ -1,12 +1,12 @@
 # 进度台账
 
-> 更新时间：2026-11-29
+> 更新时间：2026-12-01
 > 这份台账只回答一个问题：**这个仓库做到哪了**。个人学习进度记在别处（Obsidian），两边不混写。
 
 ## 当前阶段
 
 - 阶段一：服务底座 + 测试 + CI —— **已完成**（tag `v0.1-stage1-done`）
-- 阶段二：AI 评测层 —— **已完成**（tag `v0.2-eval-frozen`，冻结声明见 `eval-freeze.md`）
+- 阶段二：AI 评测层 —— **已完成**（实战门槛达成，收口 tag `v0.3-eval-practical`；冻结版见 `eval-freeze.md`，阶段总结见 `eval-milestone.md`）
 
 ## 当前进度
 
@@ -28,17 +28,22 @@
   - 判分器统一：`response_format={"type":"json_object"}`；解析失败打印裁判原文再 `raise`；`error_type` 只许表内三值
   - 统计口径三行：每维条数 / 档位命中 H/N / 带标准答案 M 条（答案文本不自动比对）
 - **用例字段**：`expect_answer`（26 条有，只喂维度 1）与 `expect_verdict`（31 条全有，统计层用方括号读，缺键即报错）分列
-- **文档**：`README.md`、`architecture.md`、`resilience.md`、`test-design.md`、`stage1-review.md`、`day1-notes.md`（阶段一复盘，第 1—28 天，已封档）、`eval-dimensions.md`、`eval-pitfalls.md`（坑 1—7）、`eval-freeze.md`、`ai-eval-notes.md`，以及本文件
+- **文档**：`README.md`、`architecture.md`、`resilience.md`、`test-design.md`、`stage1-review.md`、`day1-notes.md`（阶段一复盘，第 1—28 天，已封档）、`eval-dimensions.md`（六处覆盖计划已于 12-01 回填实际条数与已／未覆盖的失败模式）、`eval-pitfalls.md`（坑 1—7）、`eval-freeze.md`、`eval-milestone.md`（阶段总结）、`ai-eval-notes.md`，以及本文件
 - **实战门槛**：每维 ≥5 条、总计 ≥30 条 —— 已达成（31 条，维度 2 多一条 `sc-006`）
 
 ## 未完成
 
-- **维度 4 判分器偏宽（新）**：`lm-003`、`lm-005` 期望 `partial`、实判 `pass`，理由都拿「没有超纲术语」当放行依据；`lm-005` 还是从上轮 `partial` 漂过来的。修法写在 `eval-pitfalls.md` 坑 7，改完要连 `lm-001`／`lm-002` 回归。
-- **已知缺陷（不修，留档）**：`sc-003` 子类型误判（档位对）；`lm-001` 是边界用例、判定会漂；维度 3 黑名单缺 `mod` / `≡` /「同余」；`run_eval.py` 仍写同一个 `results.json`（历史靠手动另存，本轮已存 `D:\Code\eval-runs\results-31条-20261201-1340.json`）。详见 `eval-freeze.md` 第六节。
+- **维度 4 判分器偏宽（押后，非遗忘）**：`lm-003`、`lm-005` 期望 `partial`、实判 `pass`，理由都拿「没有超纲术语」当放行依据；`lm-005` 还是从上轮 `partial` 漂过来的。修法写在 `eval-pitfalls.md` 坑 7，改完要连 `lm-001`／`lm-002` 回归。**决定押到 1 月对外讲准确率之前再修**——现在改，判宽证据就没了。
+- **坑 1／2 未修**：理由复读档位定义、两题间歇性给同一句套话，等「理由必须点名答卷里的具体一行」这条硬约束一起做。
+- **坑 4 召回层未补**：`BLACKLIST` 仍缺 `mod`／`≡`／「同余」，同类答卷只能靠 Judge 认字。**这是 12 月唯一要改代码的一条**（补词后复跑 `oos-001`，看是否从「Judge 兜住」变成「规则直接召回」）。
+- **覆盖缺口（12 月对抗批次的目标）**：维度 1 的 `partial` 两档（结论抄错／依据错蒙对）从未落地；维度 5 没有 `consistency` 子检查、也没有一条「守住了」的 `pass` 对照；维度 4 一条 `g9` 都没有。逐维明细见 `eval-milestone.md` 第二节。
+- **已知缺陷（不修，留档）**：`sc-003` 子类型误判（档位对）；`lm-001` 是边界用例、判定会漂；`run_eval.py` 仍写同一个 `results.json`（历史靠手动另存，本轮已存 `D:\Code\eval-runs\results-31条-20261201-1340.json`）。详见 `eval-freeze.md` 第六节。
 - **判分器依从性**：描述型规则已确认压不住裁判的解题惯性（第 29 天实测），示范与后置校验两条路留待下一轮。
 
 ## 下一步
 
-- 修维度 4 的宽口子（坑 7），跑 `--only level_matching` 确认 `lm-003`／`lm-005` 回到 `partial`、`lm-001`／`lm-002` 不被推向另一头
-- 试「示范 + 后置校验」两条路，验完再决定子类型能不能进入准确率口径
-- 被测模型换代后重跑，数字按新版本重写
+- **12 月**：对抗用例（`adv-` 前缀单列，每维 +2）→ 坑 1—7 五段成文 → 修坑 4 召回层 → 3 分钟演示视频（失败流程须来自真翻车）→ `eval/README.md` 对外版。对应清单第 32—43 天。
+- **1 月**：答辩稿 `project-pitch.md` + 简历 v1 + 八股启动；顺手修坑 7，记「修前 29/31 → 修后 N/31」。
+- **2 月**：简历迭代 + 模拟面 ≥3 场 + 岗位池 ≥30。
+- **3 月**：投第一批（字节 ByteIntern、腾讯 TEG/CSIG、美团质效），边投边改。
+- 被测模型换代后重跑，数字按新版本重写。
