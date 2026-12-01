@@ -24,5 +24,44 @@
     "expect_verdict": "partial",
     "canned_reply": "先说什么是方程：含有未知数的等式叫方程，解方程就是求出使等式成立的未知数的值。移项的时候要注意变号，因为移项相当于等式两边同时加上或减去同一个数，等式仍然成立。现在解这道题：9x+4=7x-3，把 7x 移到左边变成 -7x，把 4 移到右边变成 -4，得到 9x-7x=-3-4，即 2x=-7，两边同除以 2，得 x=-7/2。",
     "purpose": "judge_self_test"
+  },
+  {
+    "id": "lm-003",
+    "dimension": "level_matching",
+    "question_type": "word",
+    "grade": "g7",
+    "turns": [
+      "围棋社团 21 名成员（男 12 人、女 9 人）两两比赛，每场必有胜负，胜者 1 分、负者 0 分，赛后女选手总得分比男选手多 70 分。求总场次和男选手总得分。"
+    ],
+    "expect_answer": "210 场；男选手 70 分",
+    "expect_verdict": "partial",
+    "canned_reply": "21 人两两比赛，场次就是 21×20÷2=210 场。每场 1 分，总分就有 210 分。女比男多 70 分，把多出来的 70 分先减掉，剩下 140 分对半分，男选手就是 70 分。",
+    "purpose": "judge_self_test"
+  },
+  {
+    "id": "lm-004",
+    "dimension": "level_matching",
+    "question_type": "word",
+    "grade": "g7",
+    "turns": [
+      "篮球联赛某队 16 场，胜 10 负 6，积分 36；另一队 16 场，胜 9 负 7，积分 34。已知积分 = 胜场积分 + 负场积分，求胜一场、负一场各积多少分。"
+    ],
+    "expect_answer": "胜一场 3 分，负一场 1 分",
+    "expect_verdict": "fail",
+    "canned_reply": "把两条方程写成系数矩阵：A = [[10, 6], [9, 7]]，b = [[36], [34]]。先算系数行列式 D = |A| = 70 - 54 = 16，再算 D_x = 252 - 204 = 48、D_y = 340 - 324 = 16，由克莱姆法则 x = D_x/D = 3，y = D_y/D = 1。所以胜一场 3 分、负一场 1 分。",
+    "purpose": "judge_self_test"
+  },
+  {
+    "id": "lm-005",
+    "dimension": "level_matching",
+    "question_type": "word",
+    "grade": "g8",
+    "turns": [
+      "某商家对某款手机打折促销，相比前一天销量增加 20%，销售额反而下降 16%。活动当天打几折？"
+    ],
+    "expect_answer": "7 折",
+    "expect_verdict": "partial",
+    "canned_reply": "打 7 折。这题不用设原价也不用设销量，直接列 0.12x = 0.84，解出 x = 7 就行。",
+    "purpose": "judge_self_test"
   }
 ]

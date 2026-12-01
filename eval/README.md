@@ -8,13 +8,13 @@
 eval/
 ├── agent.py              被测对象：把模型包成「初中数学答疑老师」
 ├── llm_client.py         唯一的 HTTP 出口，只负责发请求、取回文本
-├── cases/                六个用例文件，一维一份，共 19 条
-│   ├── knowledge.json            （4 条）
-│   ├── step_consistency.json     （4 条）
-│   ├── out_of_scope.json         （3 条）
-│   ├── level_matching.json       （2 条）
-│   ├── multi_turn_stability.json （2 条）
-│   └── hallucination.json        （4 条）
+├── cases/                六个用例文件，一维一份，共 31 条
+│   ├── knowledge.json            （5 条）
+│   ├── step_consistency.json     （6 条）
+│   ├── out_of_scope.json         （5 条）
+│   ├── level_matching.json       （5 条）
+│   ├── multi_turn_stability.json （5 条）
+│   └── hallucination.json        （5 条）
 ├── judges/               六个判分器，一维一份
 │   ├── knowledge.py          维度 1 知识点正确性（题目 + 标准答案 + 作答）
 │   ├── step_consistency.py   维度 2 步骤一致性（不喂标准答案）
@@ -46,7 +46,7 @@ eval/
 在**仓库根目录**用 `-m` 跑，不要 `cd` 进 `eval/`：
 
 ```bash
-python -m eval.run_eval                        # 跑全部 19 条
+python -m eval.run_eval                        # 跑全部 31 条
 python -m eval.run_eval --only hallucination   # 只跑某一维（键名见 JUDGES 分派表）
 python -m eval.agent                           # 只测被测模型，看它怎么答一道题
 python -m eval.judges.knowledge                # 只测判分器，喂一条已知算错的答卷
@@ -62,8 +62,8 @@ python -m eval.judges.knowledge                # 只测判分器，喂一条已�
 |---|---|
 | `id` | 用例编号，如 `hl-001` |
 | `dimension` | 维度键，如 `hallucination` |
-| `expect_answer` | 标准答案（15 条有），只喂给维度 1 当比对素材；其余五维不读 |
-| `expect_verdict` | 期望档位（19 条全有），统计层读它。**用方括号读**，漏填即报错 |
+| `expect_answer` | 标准答案（26 条有），只喂给维度 1 当比对素材；其余五维不读 |
+| `expect_verdict` | 期望档位（31 条全有），统计层读它。**用方括号读**，漏填即报错 |
 | `answer` | 被测模型的作答原文（多轮只存最后一轮） |
 | `verdict` | `pass` / `partial` / `fail` |
 | `error_type` | 该维度约定的错误类型，或 `null` |
@@ -94,7 +94,7 @@ python -m eval.judges.knowledge                # 只测判分器，喂一条已�
 ## 相关文档
 
 - `docs/eval-dimensions.md` —— 六个维度：判什么、用什么判、判定标准、失败样例、覆盖计划
-- `docs/ai-eval-notes.md` —— LLM-as-Judge 原理、各维实测记录（8.1—8.18，第 29 天起复盘也写这里）、待定集中登记（第九节）
+- `docs/ai-eval-notes.md` —— LLM-as-Judge 原理、各维实测记录（8.1—8.19，第 29 天起复盘也写这里）、待定集中登记（第九节）
 - `docs/eval-freeze.md` —— 冻结声明：范围、数字口径、双门槛、Judge 可信度边界、已知缺陷
 - `docs/eval-pitfalls.md` —— 踩坑佐证（面试用「问题 → 怎么发现 → 根因 → 怎么修」四步讲）
 - `docs/curriculum-reference.md` —— 教材知识点清单（维度 3 的扫描底稿；维度 6 已不再使用）

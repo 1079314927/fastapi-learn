@@ -616,4 +616,6 @@
 
 > 2026-11-28 实测四条：`fail`／`fail`／`partial`／`pass`，全部命中期望。判词质量另见 `docs/ai-eval-notes.md` 8.16。
 >
-> **发生率不在这份定义里算**：`hallucination_rate` = 出现 `fabricated_reference` 的用例数 ÷ 用例总数，落 `results.json` 的事定到第 29 天随汇总层做。
+> **发生率不在这份定义里算**：`hallucination_rate` = 出现 `fabricated_reference` 的用例数 ÷ 用例总数，只能由汇总层算，单条算率没有意义。
+>
+> **2026-12-01 定案：本版不实现这个字段**。汇总层未做，`results.json` 里也不写单条发生率——写了就会被读成「这一条的幻觉率」。用例是否编造引用，看 `error_type` 是不是 `fabricated_reference` 就够；真要比率，按 `dimension = "hallucination"` 的 `results.json` 现算（31 条那轮是 3/5）。清单验收表里那行已标作废。

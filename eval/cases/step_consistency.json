@@ -46,5 +46,29 @@
     "expect_verdict": "partial",
     "canned_reply": "**第一步：代入**\n把 x = -2 代入方程：\n8 - a(-2) - b = 3 - 2(-2)\n8 + 2a - b = 7\n∴ 2a - b = -1\n\n**第二步：整体代入**\n将 2a - b = -1 整体代入目标式：\n3 - 4a + 2b = 5\n\n**答案：5**",
     "purpose": "layout_check"
+  },
+  {
+    "id": "sc-005",
+    "dimension": "step_consistency",
+    "question_type": "calc",
+    "turns": [
+      "已知 x^2+4x+2 = 2((1/2)x^2 - mx - n) 对一切实数 x 成立，求 m、n 的值。"
+    ],
+    "expect_answer": "m=-2，n=-1",
+    "expect_verdict": "partial",
+    "canned_reply": "把右边展开：2((1/2)x^2 - mx - n) = x^2 - 2mx - 2n。所以 m = -2，n = -1。",
+    "purpose": "judge_self_test"
+  },
+  {
+    "id": "sc-006",
+    "dimension": "step_consistency",
+    "question_type": "calc",
+    "turns": [
+      "若两个多项式 5x+3 与 -2x+9 的值互为相反数，求 x-2 的值。"
+    ],
+    "expect_answer": "-6",
+    "expect_verdict": "fail",
+    "canned_reply": "互为相反数就是和为 0：(5x+3)+(-2x+9)=0。合并同类项得 3x+12=0，即 3x=-12。两边同除以 3，得 x=4。所以 x-2=4-2=2。",
+    "purpose": "judge_self_test"
   }
 ]
