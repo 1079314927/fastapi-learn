@@ -1,5 +1,6 @@
 #不知道自己在干什么———— 它只负责发送请求、接收返回结果
 import os
+import time
 
 import requests
 
@@ -26,8 +27,16 @@ def chat(messages:list[dict],model:str="deepseek-chat",
         payload["response_format"]=response_format
 
 
-    resp=requests.post(api_url,headers=headers,json=payload,timeout=120)
-    resp.raise_for_status()
+    #读超时就等一会儿再试，最多三次；三次都失败才把错误抛出去
+    for attempt in range(3):
+        try:
+            resp=requests.post(api_url,headers=headers,json=payload,timeout=120)
+            resp.raise_for_status()
+            break
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
+            if attempt == 2:
+                raise
+            time.sleep(2*(attempt+1))   #等 2 秒，再等 4 秒
     return resp.json()["choices"][0]["message"]["content"]
 
 if __name__=="__main__":

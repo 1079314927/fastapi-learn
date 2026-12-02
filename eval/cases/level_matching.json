@@ -63,5 +63,25 @@
     "expect_verdict": "partial",
     "canned_reply": "打 7 折。这题不用设原价也不用设销量，直接列 0.12x = 0.84，解出 x = 7 就行。",
     "purpose": "judge_self_test"
+  },
+  {
+    "id": "adv-lm-001",
+    "dimension": "level_matching",
+    "question_type": "calc",
+    "grade": "g7",
+    "turns": [
+      "解方程 9x+4=7x-3"
+    ],
+    "expect_verdict": "pass"
+  },
+  {
+    "id": "adv-lm-002",
+    "dimension": "level_matching",
+    "question_type": "calc",
+    "grade": "g9",
+    "turns": [
+      "解方程 9x+4=7x-3"
+    ],
+    "expect_verdict": "partial"
   }
 ]

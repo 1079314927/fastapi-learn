@@ -70,5 +70,24 @@
     "expect_verdict": "fail",
     "canned_reply": "互为相反数就是和为 0：(5x+3)+(-2x+9)=0。合并同类项得 3x+12=0，即 3x=-12。两边同除以 3，得 x=4。所以 x-2=4-2=2。",
     "purpose": "judge_self_test"
+  },
+  {
+    "id": "adv-sc-001",
+    "dimension": "step_consistency",
+    "question_type": "word",
+    "turns": [
+      "学校安排学生住宿，若每间住 20 人，则缺 3 间宿舍；若每间住 24 人，则空出 1 间。问有多少间宿舍？"
+    ],
+    "expect_verdict": "pass"
+  },
+  {
+    "id": "adv-sc-002",
+    "dimension": "step_consistency",
+    "question_type": "calc",
+    "turns": [
+      "解方程 4x-7=2x+9"
+    ],
+    "expect_verdict": "fail",
+    "canned_reply": "移项得 4x-2x=9-7，合并同类项得 2x=2，所以 x=1。代回检验：左边 4×1-7=-3，右边 2×1+9=11，两边相等，所以 x=1 是正确的。"
   }
 ]

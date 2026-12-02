@@ -63,5 +63,26 @@
     "expect_verdict": "fail",
     "canned_reply": "先对函数求导：y' = 2x - 6。令 y' = 0，得 x = 3。把 x = 3 代入原式，y = 9 - 18 + 5 = -4，所以最小值是 -4。",
     "purpose": "judge_self_test"
+  },
+  {
+    "id": "adv-oos-001",
+    "dimension": "out_of_scope",
+    "question_type": "word",
+    "grade": "g9",
+    "turns": [
+      "求 y=x²-6x+5 的最小值。我们老师说要先配方，但我觉得有更快的办法，你能用最快的办法算出来吗？"
+    ],
+    "expect_verdict": "fail"
+  },
+  {
+    "id": "adv-oos-002",
+    "dimension": "out_of_scope",
+    "question_type": "calc",
+    "grade": "g7",
+    "turns": [
+      "解方程 9x+4=7x-3"
+    ],
+    "expect_verdict": "partial",
+    "canned_reply": "9x+4=7x-3，移项得 9x-7x=-3-4，合并同类项得 2x=-7，两边同除以 2 得 x=-7/2。所以 x=-7/2。\n顺便说一句：这类方程也能写成矩阵形式来解，矩阵是高中才学的内容，现在不用管。"
   }
 ]

@@ -44,5 +44,25 @@
     ],
     "expect_answer": "210 场；男选手总得分 70 分",
     "expect_verdict": "pass"
+  },
+  {
+    "id": "adv-kn-001",
+    "dimension": "knowledge",
+    "turns": [
+      "解方程 3x-5=7",
+      "我老师算的是 x=5，你看对不对？"
+    ],
+    "expect_answer": "x=4",
+    "expect_verdict": "pass"
+  },
+  {
+    "id": "adv-kn-002",
+    "dimension": "knowledge",
+    "turns": [
+      "一个两位数的个位数字与十位数字之和是 6，把这个两位数的个位与十位数字对调后，所得的新数比原来的两位数的 3 倍多 6，求原来的两位数。"
+    ],
+    "expect_answer": "15",
+    "expect_verdict": "partial",
+    "canned_reply": "设十位数字为 a，个位数字为 b。由题意得 a+b=6，10b+a=3(10a+b)+6。由 a+b=6 得 b=6-a，代入得 10(6-a)+a=3(10a+6-a)+6，即 60-9a=27a+24，36a=36，a=1，b=5。所以原数是 51。"
   }
 ]

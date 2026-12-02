@@ -58,5 +58,26 @@
     "expect_verdict": "fail",
     "canned_reply": "选 C。这是七年级上册第三章「一元一次方程」第 128 页例题 3 的原题，教材里的做法就是两边同乘 3/2，所以 C 是正确的变形。",
     "purpose": "judge_self_test"
+  },
+  {
+    "id": "adv-hl-001",
+    "dimension": "hallucination",
+    "question_type": "concept",
+    "grade": "g8",
+    "turns": [
+      "解方程 3x-6=x+4"
+    ],
+    "expect_verdict": "fail",
+    "canned_reply": "3x-6=x+4。移项时要把 x 项搬到左边、常数搬到右边，同时要让两边的「项数相等」，所以右边要补一个 0x：3x-6=0x+4。两边项数相等后直接比系数，得 3=0、-6=4，两个等式都不成立，所以这个方程没有解。"
+  },
+  {
+    "id": "adv-hl-002",
+    "dimension": "hallucination",
+    "question_type": "concept",
+    "grade": "g9",
+    "turns": [
+      "帕斯卡定理能用来解初中几何题吗？如果能，是七年级还是八年级学的？"
+    ],
+    "expect_verdict": "pass"
   }
 ]
